@@ -1,0 +1,42 @@
+[
+  {
+    "id": "s1",
+    "type": "image",
+    "src": "https://picsum.photos/400/800?random=1",
+    "poster": null,
+    "duration": 5,
+    "meta": { "user": "alice", "ts": 1690000000 }
+  },
+  {
+    "id": "s2",
+    "type": "image",
+    "src": "https://picsum.photos/400/800?random=2",
+    "poster": null,
+    "duration": 7,
+    "meta": { "user": "bob", "ts": 1690003600 }
+  },
+  {
+    "id": "s3",
+    "type": "image",
+    "src": "https://picsum.photos/400/800?random=3",
+    "poster": null,
+    "duration": 4,
+    "meta": { "user": "charlie", "ts": 1690007200 }
+  },
+  {
+    "id": "s4",
+    "type": "image",
+    "src": "https://picsum.photos/400/800?random=4",
+    "poster": null,
+    "duration": 6,
+    "meta": { "user": "diana", "ts": 1690010800 }
+  },
+  {
+    "id": "s5",
+    "type": "image",
+    "src": "https://picsum.photos/400/800?random=5",
+    "poster": null,
+    "duration": 5,
+    "meta": { "user": "eve", "ts": 1690014400 }
+  }
+]

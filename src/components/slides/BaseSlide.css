@@ -1,0 +1,70 @@
+/**
+ * BaseSlide styles - Common styles for all slide types
+ */
+.base-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  
+  /* Performance optimizations */
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  
+  /* Default hidden state */
+  opacity: 0;
+  pointer-events: none;
+  
+  /* Smooth transitions */
+  transition: opacity 0.3s ease-in-out;
+}
+
+.base-slide--active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.base-slide--preloading {
+  /* Slides being preloaded should remain hidden but can be prepared */
+  display: flex;
+}
+
+/* Loading state */
+.base-slide__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-fg-muted);
+}
+
+/* Error state */
+.base-slide__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-fg-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.base-slide__error-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.base-slide__error-message {
+  font-size: 1rem;
+  line-height: 1.4;
+}

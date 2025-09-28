@@ -1,0 +1,27 @@
+/**
+ * ProgressBar styles - Mobile-optimized progress indicator
+ */
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-progress-bg);
+  border-radius: 1px;
+  overflow: hidden;
+  /* Use will-change for smooth animations on mobile */
+  will-change: transform;
+}
+
+.progress-bar__fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-progress-fg);
+  border-radius: 1px;
+  /* GPU-accelerated transform for smooth 60fps animation */
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}
+
+/* Ensure progress bar is visible on all backgrounds */
+.progress-bar {
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+}

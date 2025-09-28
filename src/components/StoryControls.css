@@ -1,0 +1,130 @@
+/**
+ * StoryControls styles - Touch-optimized navigation controls
+ */
+.story-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.story-controls__area {
+  flex: 1;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+  
+  /* Ensure good touch target size */
+  min-width: 44px;
+  
+  /* Smooth feedback transitions */
+  transition: background-color 0.1s ease-out;
+}
+
+.story-controls__area:active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Left and right areas inherit all styles from base area */
+
+/* Navigation indicators */
+.story-controls__indicator {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: var(--color-fg);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.story-controls__indicator--left {
+  left: 1rem;
+}
+
+.story-controls__indicator--right {
+  right: 1rem;
+}
+
+/* Show indicators on hover/active (for desktop) */
+.story-controls__area:hover .story-controls__indicator,
+.story-controls__area:active .story-controls__indicator {
+  opacity: 0.8;
+}
+
+/* Play/pause indicator */
+.story-controls__play-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.story-controls__pause-icon {
+  font-size: 3rem;
+  color: var(--color-fg);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+  animation: story-controls-fade-in 0.3s ease-out;
+}
+
+/* Paused state handled by conditional rendering */
+
+@keyframes story-controls-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  .story-controls__area {
+    /* Larger touch targets on mobile */
+    min-width: 50%;
+  }
+  
+  .story-controls__indicator {
+    /* Slightly larger indicators on mobile */
+    font-size: 2.5rem;
+  }
+  
+  /* Hide indicators on mobile to avoid clutter */
+  .story-controls__indicator {
+    display: none;
+  }
+  
+  /* Show subtle visual feedback on touch */
+  .story-controls__area:active {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Accessibility improvements */
+.story-controls__area:focus {
+  outline: transparent;
+  outline-offset: -2px;
+}
+
+.story-controls__area:focus .story-controls__indicator {
+  opacity: 1;
+}
+
+/* Prevent text selection */
+.story-controls {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

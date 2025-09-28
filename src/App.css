@@ -1,0 +1,150 @@
+/**
+ * App styles - Main application layout and theme
+ */
+
+/* CSS Variables - Dark theme color scheme */
+:root {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-fg-muted: #b3b3b3;
+  --color-progress-bg: rgba(255, 255, 255, 0.3);
+  --color-progress-fg: #ffffff;
+  --color-accent: #e6683c;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Mobile optimizations */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  line-height: 1.5;
+  
+  /* Prevent overscroll bounce on mobile */
+  overscroll-behavior: none;
+}
+
+/* App container */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+/* Header */
+.app__header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.app__header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-fg);
+  text-align: center;
+}
+
+.app__subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Main content */
+.app__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .app__header {
+    padding: 0.75rem;
+  }
+  
+  .app__title {
+    font-size: 1.25rem;
+  }
+  
+  .app__subtitle {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Handle safe areas on mobile devices */
+@supports (padding: max(0px)) {
+  .app__header {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-bg: #000000;
+    --color-fg: #ffffff;
+    --color-fg-muted: #cccccc;
+    --color-progress-bg: rgba(255, 255, 255, 0.5);
+    --color-progress-fg: #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus management for accessibility */
+:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .app {
+    background: white;
+    color: black;
+  }
+  
+  .app__header {
+    border-bottom: 1px solid #ccc;
+  }
+}
